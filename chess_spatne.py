@@ -18,7 +18,7 @@ class Piece(ABC): #obecná figura
     @staticmethod #metoda (funkce), která je stejná pro všechny oběkty dané třídy
     def is_position_on_board(position):
         x, y = position
-        return 0 <= x < 8 and 0 <= y < 8
+        return 1 <= x <= 8 and 1 <= y <= 8
 
     @property #umožňuje používat metodu jako běžný atribut
     def color(self):
@@ -49,9 +49,9 @@ class Pawn(Piece): #figurka pěšák #dědí atributy třídy Piece
         moves = []
 
         if self.color == "white":
-            new_position = (x, y + 1)
+            new_position = (x + 1, y)
         else:
-            new_position = (x, y - 1)
+            new_position = (x - 1, y)
 
         if self.is_position_on_board(new_position):
             moves.append(new_position)
@@ -255,8 +255,8 @@ class King(Piece):
 
 # Jednoduchá ukázka použití:
 if __name__ == "__main__":
-    #figurka = Pawn("white", (4, 1))
-    figurka = Knight("white", (1, 0))
+    figurka = Pawn("white", (2, 1))
+    #figurka = Knight("white", (1, 0))
     #figurka = Bishop("white", (2, 0))
     #figurka = Rook("white", (0, 0))
     #figurka = Queen("white", (3, 0))
